@@ -61,11 +61,11 @@ PyDBTGuard reads compiled dbt metadata to help you understand which tests are ri
   BigQuery, Redshift, and MySQL are explicitly not wired and produce a clear
   error.
 - **Not ML-powered**: Reliability scoring uses fixed heuristics; failure probability is a historical failure rate computed from run history, not a trained model.
-- **Experimental in places**: Some commands (`optimize`, `pr-check`, `replay`) are stubs or simulated. See roadmap for details.
+- **No `optimize`, `pr-check`, or `replay` commands**: earlier docs listed these as stubs; none exists in the CLI today (`pydbtguard --help` lists the shipped commands). The PR workflow is the GitHub Action, which still needs verification on a real dbt project.
 
 ## Project status
 
-Version 2.4.2. Core analysis features (analyze, coverage-audit, diagnose, cost, blast radius) are implemented and tested. Historical failure prediction is wired to the Rust core. The opt-in SQLite, DuckDB, and Postgres connectors are real local read-only connectors (Postgres tests skip unless a local DSN is configured). Snowflake, BigQuery, Redshift, and MySQL are not wired. Some features remain stubbed/simulated; see [docs/internal/ROADMAP_HONEST.md](docs/internal/ROADMAP_HONEST.md) for honest limitations.
+Version 2.4.2. Core analysis commands (`analyze`, `coverage`, `blast-radius`, `cost`, `history`, `freshness`, `drift`, `select`, `diff`, `columns`) are implemented and tested. Historical failure prediction is wired to the Rust core. The opt-in SQLite, DuckDB, and Postgres connectors are real local read-only connectors (Postgres tests skip unless a local DSN is configured). Snowflake, BigQuery, Redshift, and MySQL are not wired. Remaining limitations are listed in [docs/internal/ROADMAP_HONEST.md](docs/internal/ROADMAP_HONEST.md).
 
 ## Installation
 
