@@ -1,7 +1,7 @@
 # Security Vulnerability Audit - PyDBTGuard
 
 **Audit Date:** 2026-10-27
-**Repository:** /Users/georgimullassery/Desktop/Projects/PyDBTGuard
+**Repository:** https://github.com/Mullassery/PyDBTGuard
 **Total Findings:** 9
 
 ## Summary

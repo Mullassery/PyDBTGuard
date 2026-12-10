@@ -1,6 +1,6 @@
 # Production Readiness Assessment: PyDBTGuard
 
-**Repository:** /Users/georgimullassery/Desktop/Projects/PyDBTGuard
+**Repository:** https://github.com/Mullassery/PyDBTGuard
 **Assessment Date:** 2026-10-27T06:21:15Z
 **Assessment Type:** Read-only audit (no source code modifications)
 

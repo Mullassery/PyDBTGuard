@@ -1,7 +1,7 @@
 # PyDBTGuard - Systems Design Audit
 
 **Audit Date:** 2026-10-26  
-**Repository Path:** /Users/georgimullassery/Desktop/Projects/PyDBTGuard  
+**Repository Path:** https://github.com/Mullassery/PyDBTGuard  
 **Type:** Read-only systems design audit  
 
 ## 1. Overview
