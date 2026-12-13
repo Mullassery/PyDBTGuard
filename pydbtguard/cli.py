@@ -665,14 +665,18 @@ def check(
         click.echo(f"Error: {exc.message}", err=True)
         sys.exit(2)
 
-    if output_format == "paif":
-        doc.write(output)
-    else:
-        text = "\n".join(assurance.summary_lines(doc, stats))
-        if output:
-            Path(output).write_text(text + "\n", encoding="utf-8")
+    try:
+        if output_format == "paif":
+            doc.write(output)
         else:
-            click.echo(text)
+            text = "\n".join(assurance.summary_lines(doc, stats))
+            if output:
+                Path(output).write_text(text + "\n", encoding="utf-8")
+            else:
+                click.echo(text)
+    except OSError as exc:
+        click.echo(f"Error: {exc}", err=True)
+        sys.exit(2)
     if fail_on != "never":
         limit = _SEVERITIES.index(fail_on)
         if any(_SEVERITIES.index(f["severity"]) <= limit for f in doc.findings):
