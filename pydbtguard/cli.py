@@ -643,7 +643,10 @@ def check(
         rule_set_version=__version__,
         command=["pydbtguard", "check", project_path],
         inputs=inputs,
-        scope=scope_from(mode="batch"),
+        # One report per dbt project: the family inbox keeps the latest per
+        # tool, command and scope, so checking a second project must not
+        # replace the first one's findings.
+        scope=scope_from(mode="batch", key="dbt.project:" + str(Path(project_path).resolve())),
     )
     try:
         with otel_span("pydbtguard.check", doc):
