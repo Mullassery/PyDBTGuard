@@ -24,7 +24,9 @@ dependencies = ["click>=8.1"]
 lineage = ["sqlglot>=25.0"]
 duckdb = ["duckdb>=1.0"]
 postgres = ["psycopg[binary]>=3.1"]
-dev = ["pytest>=7.0", "maturin>=1.5,<2.0", "duckdb>=1.0"]
+# `pydbtguard check` classifies columns with the family's shared classifier
+privacy = ["pyprivacycore>=0.1.1"]
+dev = ["pytest>=7.0", "maturin>=1.5,<2.0", "duckdb>=1.0", "jsonschema>=4.17"]
 
 [project.scripts]
 pydbtguard = "pydbtguard.cli:main"

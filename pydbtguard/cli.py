@@ -566,6 +566,119 @@ def query(
         click.echo("  " + json.dumps(row, sort_keys=True))
 
 
+_SEVERITIES = ("critical", "high", "medium", "low", "info")
+
+
+@cli.command()
+@PROJECT
+@click.option("--catalog", type=click.Path(exists=True, dir_okay=False), default=None)
+@click.option("--sources", type=click.Path(exists=True, dir_okay=False), default=None)
+@click.option(
+    "--baseline-catalog",
+    type=click.Path(exists=True, dir_okay=False),
+    default=None,
+    help="An older catalog.json; removed columns and type changes become findings.",
+)
+@click.option(
+    "--format",
+    "output_format",
+    type=click.Choice(["text", "paif"]),
+    default="text",
+    help="'paif' writes the family's Pipeline Assurance Interchange Format.",
+)
+@click.option("--output", type=click.Path(dir_okay=False), default=None, help="Write the report here.")
+@click.option(
+    "--fail-on",
+    type=click.Choice([*_SEVERITIES, "never"]),
+    default="high",
+    show_default=True,
+    help="Exit 1 when a finding is at least this severe.",
+)
+@click.pass_context
+def check(
+    ctx: click.Context,
+    project_path: str,
+    catalog: str | None,
+    sources: str | None,
+    baseline_catalog: str | None,
+    output_format: str,
+    output: str | None,
+    fail_on: str,
+) -> None:
+    """Run every check (tests, coverage, incremental, snapshots, privacy,
+    types, freshness, counts) and report them together.
+
+    Exit codes: 0 no finding at or above --fail-on, 1 at least one,
+    2 usage error (bad or missing artifacts).
+    """
+    import sys
+
+    from . import assurance
+    from ._paif import PaifDocument, otel_span, scope_from
+
+    project = _project(project_path)
+    target = artifacts.target_dir(project)
+    try:
+        manifest_text = artifacts.manifest_text(project)
+        catalog_text = artifacts.catalog_text(project, catalog)
+        sources_text = artifacts.sources_text(project, sources)
+        try:
+            run_results_text: str | None = artifacts.run_results_text(project)
+        except ArtifactError:
+            run_results_text = None
+        manifest = json.loads(manifest_text)
+    except (ArtifactError, ValueError) as exc:
+        click.echo(f"Error: {exc}", err=True)
+        sys.exit(2)
+
+    store = RunHistoryStore(project)
+    if run_results_text:
+        store.record_from_run_results(run_results_text)
+    inputs = [str(target / "manifest.json")]
+    inputs += [p for p in (catalog or (str(target / "catalog.json") if catalog_text else None),) if p]
+    inputs += [str(target / "run_results.json")] if run_results_text else []
+    doc = PaifDocument(
+        assurance.TOOL,
+        __version__,
+        rule_set_version=__version__,
+        command=["pydbtguard", "check", project_path],
+        inputs=inputs,
+        scope=scope_from(mode="batch"),
+    )
+    try:
+        with otel_span("pydbtguard.check", doc):
+            drift = None
+            if baseline_catalog and catalog_text:
+                drift = _call(_core.drift, Path(baseline_catalog).read_text(encoding="utf-8"), catalog_text)
+            stats = assurance.build(
+                doc,
+                manifest,
+                catalog=assurance.loads(catalog_text),
+                run_results=assurance.loads(run_results_text),
+                sources=assurance.loads(sources_text),
+                analyze=_call(_core.analyze, manifest_text, store.history_text()),
+                coverage=_call(_core.coverage, manifest_text, catalog_text),
+                drift=drift,
+                cost=_call(lambda m, c: _core.cost(m, c, None), manifest_text, catalog_text) if catalog_text else None,
+            )
+    except click.ClickException as exc:
+        click.echo(f"Error: {exc.message}", err=True)
+        sys.exit(2)
+
+    if output_format == "paif":
+        doc.write(output)
+    else:
+        text = "\n".join(assurance.summary_lines(doc, stats))
+        if output:
+            Path(output).write_text(text + "\n", encoding="utf-8")
+        else:
+            click.echo(text)
+    if fail_on != "never":
+        limit = _SEVERITIES.index(fail_on)
+        if any(_SEVERITIES.index(f["severity"]) <= limit for f in doc.findings):
+            sys.exit(1)
+
+
 def main() -> None:
     cli()
 
