@@ -1,7 +1,16 @@
 # Changelog
 
 ## [Unreleased]
+
+## [2.5.0] - 2026-12-14
+
 ### Added
+- `pydbtguard check` runs every dbt-side analysis and writes text or PAIF (`--format paif
+  --output PATH --fail-on SEVERITY`; exit 0/1/2): test reliability and coverage, incremental
+  model and snapshot (SCD2) configuration, undeclared PII and PII reaching exposures, contracts
+  and catalog types, schema drift against `--baseline-catalog`, source freshness, row counts and
+  dbt test outcomes. Findings carry lineage (`same_as dataset:`, `downstream`, `exposure`).
+  Part of the Data Pipeline Reliability & Quality family: findings are written as PAIF 1.0, the family's shared format, and with `PAIF_OUTPUT_DIR` set a copy goes to the family's inbox, where PyTaskWireCheck merges them.
 - Optional local DuckDB connector (`duckdb` extra) with real read-only
   validation and fetches against temporary DuckDB databases.
 - Optional Postgres connector skeleton (`postgres` extra, `psycopg`) for a
@@ -11,6 +20,12 @@
   for Postgres. The existing `--connector`/`--database` SQLite path remains.
 - Tests cover real DuckDB reads and query validation; Postgres tests never fake
   success and skip cleanly.
+
+### Fixed
+- A release with no PyPI publishing method configured (no `PYPI_API_TOKEN` secret, no trusted
+  publisher) now fails, saying what is missing. Before, it passed green with nothing on PyPI.
+- Reports are scoped by dbt project, so checking a second project no longer replaces the first
+  one's findings in the inbox. A failed PAIF write exits 2 with the path, not a traceback.
 
 ### Changed
 - `pydbtguard connectors` now lists DuckDB and Postgres as available optional

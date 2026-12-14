@@ -65,7 +65,7 @@ PyDBTGuard reads compiled dbt metadata to help you understand which tests are ri
 
 ## Project status
 
-Version 2.4.2. Core analysis commands (`analyze`, `coverage`, `blast-radius`, `cost`, `history`, `freshness`, `drift`, `select`, `diff`, `columns`) are implemented and tested. Historical failure prediction is wired to the Rust core. The opt-in SQLite, DuckDB, and Postgres connectors are real local read-only connectors (Postgres tests skip unless a local DSN is configured). Snowflake, BigQuery, Redshift, and MySQL are not wired. Remaining limitations are listed in [docs/internal/ROADMAP_HONEST.md](docs/internal/ROADMAP_HONEST.md).
+Version 2.5.0. Core analysis commands (`analyze`, `coverage`, `blast-radius`, `cost`, `history`, `freshness`, `drift`, `select`, `diff`, `columns`) are implemented and tested. Historical failure prediction is wired to the Rust core. The opt-in SQLite, DuckDB, and Postgres connectors are real local read-only connectors (Postgres tests skip unless a local DSN is configured). Snowflake, BigQuery, Redshift, and MySQL are not wired. Remaining limitations are listed in [docs/internal/ROADMAP_HONEST.md](docs/internal/ROADMAP_HONEST.md).
 
 ## Installation
 
