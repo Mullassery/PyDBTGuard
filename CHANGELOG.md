@@ -5,6 +5,11 @@
 ## [2.5.0] - 2026-12-14
 
 ### Added
+- `pydbtguard family [--json] [--inbox DIR] [--no-probe]`: which tools of the Data Pipeline
+  Reliability & Quality family are installed (versions, what each covers, and any found on
+  `PATH` that cannot run), which pipeline phases none of them covers, and each tool's newest
+  report in the findings inbox. Every PAIF report carries the same view under
+  `provenance.family` (`PAIF_FAMILY=0` leaves it out).
 - `pydbtguard check` runs every dbt-side analysis and writes text or PAIF (`--format paif
   --output PATH --fail-on SEVERITY`; exit 0/1/2): test reliability and coverage, incremental
   model and snapshot (SCD2) configuration, undeclared PII and PII reaching exposures, contracts
