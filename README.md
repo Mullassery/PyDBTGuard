@@ -1,6 +1,18 @@
 # PyDBTGuard
 
-[![PyPI](https://img.shields.io/pypi/v/pydbtguard.svg)](https://pypi.org/project/pydbtguard/)
+<!-- badges:start -->
+[![PyPI Version](https://img.shields.io/pypi/v/pydbtguard?logo=pypi&logoColor=white)](https://pypi.org/project/pydbtguard/)
+[![PyPI Downloads](https://img.shields.io/pypi/dm/pydbtguard?label=downloads%2Fmonth&logo=pypi&logoColor=white)](https://pypistats.org/packages/pydbtguard)
+[![Python Versions](https://img.shields.io/badge/python-3.9%2B-blue?logo=python&logoColor=white)](https://pypi.org/project/pydbtguard/)
+[![License](https://img.shields.io/github/license/Mullassery/PyDBTGuard)](https://github.com/Mullassery/PyDBTGuard/blob/main/LICENSE)
+
+[![CI](https://github.com/Mullassery/PyDBTGuard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Mullassery/PyDBTGuard/actions/workflows/ci.yml)
+
+[![GitHub Stars](https://img.shields.io/github/stars/Mullassery/PyDBTGuard?style=social)](https://github.com/Mullassery/PyDBTGuard/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/Mullassery/PyDBTGuard?style=social)](https://github.com/Mullassery/PyDBTGuard/forks)
+[![Last Commit](https://img.shields.io/github/last-commit/Mullassery/PyDBTGuard)](https://github.com/Mullassery/PyDBTGuard/commits/main)
+[![Open Issues](https://img.shields.io/github/issues/Mullassery/PyDBTGuard)](https://github.com/Mullassery/PyDBTGuard/issues)
+<!-- badges:end -->
 
 Pre-deployment validation for dbt tests: analyze risk, impact, and cost from local dbt artifacts (`manifest.json`, `run_results.json`) without connecting to a warehouse.
 
