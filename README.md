@@ -79,6 +79,20 @@ PyDBTGuard reads compiled dbt metadata to help you understand which tests are ri
 
 Version 2.5.0. Core analysis commands (`analyze`, `coverage`, `blast-radius`, `cost`, `history`, `freshness`, `drift`, `select`, `diff`, `columns`) are implemented and tested. Historical failure prediction is wired to the Rust core. The opt-in SQLite, DuckDB, and Postgres connectors are real local read-only connectors (Postgres tests skip unless a local DSN is configured). Snowflake, BigQuery, Redshift, and MySQL are not wired. Remaining limitations are listed in [docs/internal/ROADMAP_HONEST.md](docs/internal/ROADMAP_HONEST.md).
 
+## What is tested
+
+**Well**: automated tests run the real code, including failures, against the real database or service it needs. **Partly**: only some paths are tested, or a local stand-in replaces the outside service. **No**: no automated test runs it. Try anything not marked **Well** with your own setup before you rely on it.
+
+| Area | Tested | How | Not tested |
+|---|---|---|---|
+| Risk, coverage, impact, cost from dbt files | **Well** | 38 Rust tests, and Python tests with sample dbt files | Very large projects |
+| Manifest comparison, column lineage | **Well** | Python tests | SQL that the parser does not know |
+| Failure prediction | **Partly** | Rust tests | Accuracy on your history |
+| Running queries | **Partly** | Real DuckDB and SQLite | A real PostgreSQL or warehouse |
+| Personal-data columns | **Partly** | The built-in name check | With PyPrivacyCore installed, id columns such as `customer_id` are also marked |
+
+Last checked: 2026-12-23.
+
 ## Installation
 
 ```bash
