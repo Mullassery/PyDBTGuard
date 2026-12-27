@@ -2,6 +2,7 @@
 name = "pydbtguard-core"
 description = "Analysis engine for PyDBTGuard: reads real dbt artifacts (manifest, catalog, run_results, sources) and produces real reports, with no warehouse connection."
 version.workspace = true
+authors.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true

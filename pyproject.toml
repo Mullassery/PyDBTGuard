@@ -9,7 +9,7 @@ description = "Pre-deployment validation for dbt tests, entirely from local dbt 
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "Apache-2.0" }
-authors = [{ name = "Georgi Mullassery", email = "mullassery@gmail.com" }]
+authors = [{ name = "Georgi Mammen Mullassery", email = "mullassery@gmail.com" }]
 keywords = ["dbt", "data-quality", "testing", "lineage", "cli"]
 classifiers = [
     "Programming Language :: Python :: 3",

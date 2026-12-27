@@ -7,7 +7,7 @@ version = "2.5.0"
 edition = "2021"
 license = "Apache-2.0"
 repository = "https://github.com/Mullassery/PyDBTGuard"
-authors = ["Georgi Mullassery <mullassery@gmail.com>"]
+authors = ["Georgi Mammen Mullassery <mullassery@gmail.com>"]
 
 [profile.release]
 lto = "thin"
