@@ -1,6 +1,6 @@
 # Roadmap (Honest)
 
-## Current state (v2.3.0)
+## Current state (v2.5.0)
 - Artifact-only analysis: analyze/coverage/blast-radius/cost/history/freshness/drift
 - Opt-in read-only local SQLite connector (`pydbtguard query`) via a plugin
   interface; live warehouses remain unwired
@@ -14,7 +14,7 @@
 - No real dbt projects shipped with repo – fixtures are hand-authored
 
 ## Planned (near term)
-- Publish wheels to PyPI (v2.0.0)
+- Publish Linux and Windows wheels to PyPI (macOS arm64 and the sdist are there)
 - Expand fixtures for more edge cases (singular tests, seeds/snapshots)
 - Optional JSON schema validation for artifacts
 
