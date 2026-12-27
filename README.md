@@ -159,7 +159,7 @@ the wheel matrix.
 **Rejected / deferred:**
 - Live warehouse connectors; static artifacts remain the primary path. Shipped
   connectors are opt-in and read-only: local SQLite and DuckDB, plus an
-  optional Postgres skeleton for a local server.
+  optional read-only Postgres connector.
 
 Full shipped/blocked/rejected detail: [`docs/internal/QUEUE_STATUS.md`](docs/internal/QUEUE_STATUS.md).
 
@@ -280,7 +280,7 @@ pydbtguard query --warehouse postgres --dsn "$DATABASE_URL" \
 ```
 
 The DuckDB database is opened with `read_only=True`. The Postgres connector is
-a skeleton: it uses `psycopg`, requires a server you configure (`--dsn` or
+read-only: it uses `psycopg`, requires a server you configure (`--dsn` or
 `DATABASE_URL`), and is tested only when a local Postgres server is available
 (those tests skip with an explicit reason otherwise). Snowflake, BigQuery,
 Redshift, and MySQL remain listed by `pydbtguard connectors` as not wired. No
